@@ -1,0 +1,13 @@
+{
+  "name": "aguamanta",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"pruebas/unit/**/*.test.js\"",
+    "test:integracion": "node --test --test-concurrency=1 \"pruebas/integracion/**/*.test.js\"",
+    "test:todo": "npm test && npm run test:integracion"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.49.0"
+  }
+}
