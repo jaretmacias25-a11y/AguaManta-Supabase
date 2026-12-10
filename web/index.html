@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AguaManta — ¿Llegó el agua?</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <h1>AguaManta</h1>
+      <p class="subtitulo">¿Llegó el agua a tu barrio? Repórtalo y todos lo ven al instante.</p>
+    </div>
+    <span id="conexion" class="conexion" role="status" aria-live="polite">Conectando…</span>
+  </header>
+
+  <main>
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+    <ul id="barrios" class="barrios" aria-label="Barrios de Manta">
+      <li class="cargando">Cargando barrios…</li>
+    </ul>
+  </main>
+
+  <footer class="pie">
+    Parroquia Eloy Alfaro, Manta · Datos reportados por los vecinos
+  </footer>
+
+  <template id="plantilla-barrio">
+    <li class="barrio estado-ninguno">
+      <div class="barrio-info">
+        <h2 class="nombre"></h2>
+        <p class="estado"></p>
+        <p class="detalle"></p>
+      </div>
+      <div class="acciones">
+        <button type="button" class="boton boton-llego" data-estado="llego">Llegó el agua</button>
+        <button type="button" class="boton boton-se-fue" data-estado="se_fue">Se fue</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
