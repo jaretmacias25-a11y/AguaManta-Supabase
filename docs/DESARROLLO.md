@@ -22,6 +22,12 @@ obligatorio por avance:
   explícalo en el commit.
 - Un avance = un commit (o dos: `Agrega prueba de …` y `Implementa …`).
 
+## Estado (10/12/2026)
+
+A0 a A7 hechos con sus pruebas. Falta A8 (README, publicación, demo con dos
+dispositivos). Las migraciones remotas tienen su propia marca de tiempo; los
+archivos locales conservan el nombre con fecha para el orden.
+
 ## 2. Comandos
 
 | Comando | Qué ejecuta | Red |
@@ -310,5 +316,8 @@ existe y tiene las secciones "Problemática", "Servicio de Supabase",
 
 - Abrir el panel de Supabase el mismo día: el plan gratuito pausa proyectos
   inactivos.
+- **Calentar Realtime:** abrir la página y hacer un reporte unos minutos antes.
+  La primera suscripción tras reactivar el proyecto puede tardar varios
+  segundos; después responde en menos de 1 s.
 - Ejecutar `npm run test:todo` una última vez.
 - Los reportes del barrio de prueba no se ven en la web; no hace falta borrarlos.

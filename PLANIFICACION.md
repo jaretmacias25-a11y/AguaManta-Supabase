@@ -88,24 +88,31 @@ Una fase solo se marca terminada cuando `@comprobador` responde `APROBADO`.
 - **Comprobar:** `opencode.json` no aparece en `git status`.
 
 ### Fase 1 — Base de datos
-- [ ] Migración `crear_barrios_y_reportes`: tablas, check, índice, llaves.
-- [ ] Migración `rls_barrios_y_reportes`: activar RLS y políticas de la sección 5.
-- [ ] Migración `datos_barrios`: insertar los 8 barrios.
+- [x] Migración `crear_barrios_y_reportes`: tablas, check, índice, llaves.
+- [x] Migración `rls_barrios_y_reportes`: activar RLS y políticas de la sección 5.
+      Corregida antes de aplicar: INSERT de anon solo en `barrio_id` y `estado`.
+- [x] Migración `datos_barrios`: insertar los 8 barrios (+ barrio de prueba).
+- [x] Migración `revocar_rls_auto_enable`: aviso del advisor de seguridad.
+      Evidencia: `supabase/tests/permisos_anon.sql` y `esquema.sql` en verde; advisors de seguridad sin avisos.
 - **Investigar:** políticas RLS para rol `anon` solo lectura/inserción.
 - **Comprobar:** advisors sin errores; un `UPDATE` como anon falla.
 
 ### Fase 2 — Realtime
-- [ ] Migración `realtime_reportes`: agregar `reportes_agua` a `supabase_realtime`.
-- [ ] Probar la suscripción con un script mínimo o desde la consola del navegador.
+- [x] Migración `realtime_reportes`: agregar `reportes_agua` a `supabase_realtime`.
+- [x] Migración `conteo_reportes_hoy` + `supabase/tests/conteo_hoy.sql` en verde.
+- [x] Probar la suscripción con un script mínimo o desde la consola del navegador.
+      Evidencia (10/12/2026, navegador): 3/3 eventos en 764, 385 y 400 ms.
+      La primera suscripción tras reactivar el proyecto no llegó en 2 s (arranque en frío).
 - **Investigar:** cómo RLS afecta los eventos de `postgres_changes`.
 - **Comprobar:** la tabla aparece en `pg_publication_tables`; un INSERT genera evento.
 
 ### Fase 3 — Frontend
-- [ ] `web/index.html`, `web/estilos.css`, `web/app.js`, `web/config.js`.
-- [ ] Cargar barrios y último estado de cada uno.
-- [ ] Botones que insertan en `reportes_agua`.
-- [ ] Suscripción Realtime que actualiza la tarjeta del barrio sin recargar.
-- [ ] Indicador de conexión ("En vivo" / "Desconectado").
+- [x] `web/index.html`, `web/estilos.css`, `web/app.js`, `web/config.js`, `web/logica.js`.
+- [x] Cargar barrios y último estado de cada uno.
+- [x] Botones que insertan en `reportes_agua`.
+- [x] Suscripción Realtime que actualiza la tarjeta del barrio sin recargar.
+      Evidencia: clic en pestaña A → pestaña B cambió a "Hay agua" en 1,38 s.
+- [x] Indicador de conexión ("En vivo" / "Desconectado").
 - **Investigar:** supabase-js v2 desde CDN y `channel().on('postgres_changes')`.
 - **Comprobar:** sin `service_role`, `sb_secret_` ni `sbp_` en `web/`.
 
